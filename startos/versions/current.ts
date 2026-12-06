@@ -1,7 +1,7 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '0.1.2:5',
+  version: '0.1.2:6',
   releaseNotes: {
     en_US:
       'Daemon v0.6.20. CPU-DoS hardening on the accept path (hacklab red-team): a replayed event is now ' +
