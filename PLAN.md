@@ -29,13 +29,15 @@ packages.
       excluded; the volume's other contents are backed up. Typechecks.
 - [x] **P5 CI + release.** CI builds the `.s9pk` on PR (as `shulcrum-startos` does); a tagged release
       builds, signs (`SHA256SUMS` + GPG), and verifies against the published key in an empty keyring. Done: ci.yml (hygiene, prettier, tsc, workflows-parse, build-s9pk artifact, no-internal-refs), release.yml (build-s9pk → SHA256SUMS → GPG-sign → verify in empty keyring → publish), the build-s9pk composite action, and Makefile. Needs the S9PK_BUILD_KEY repo secret (and GPG_* for signing) granted before a tag, same as sovereign-swap.
-- [ ] **P6 sideload test.** Sideload onto the btc-blake StartOS sandbox (VM 103), install, open the
+- [ ] **P6 sideload test.** Sideload onto a StartOS test node, install, open the
       WS interface over Tor, run a swap through it, and run the homelab module-13 attacks against it.
+- [ ] **P7 start-sdk 4.1.0.** Move from start-sdk 2.0.9 to 4.1.0 and start-cli 2.0.0 to 2.8.0, as
+      planned in [docs/design/start-sdk-4.md](docs/design/start-sdk-4.md). No change to the relay.
 
 ## Prerequisites and honesty notes
 
 - The TypeScript (P1 to P4) is written and typechecked against `@start9labs/start-sdk` with the
-  toolchain (`npm ci && npm run check`); it is not committed until it typechecks, to keep the repo
+  toolchain (`npm ci && npx tsc --noEmit`); it is not committed until it typechecks, to keep the repo
   slop-free.
 - The Dockerfile pins `sovereign-swap` by commit today. Before a real release, `sovereign-swap`
   should cut a signed tag and the pin should move to it, so the package references a release, not a
