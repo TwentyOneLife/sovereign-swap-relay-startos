@@ -5,4 +5,4 @@ hardened Nostr relay that carries swap messages. **In progress**: see [`PLAN.md`
 reproducible build Dockerfile) is done; the `@start9labs/start-sdk` TypeScript (manifest, daemon,
 interface, settings) and the `.s9pk` build and sideload are the next phases.
 
-Templated from `shulcrum-startos` (StartOS 0.4, start-sdk 2.0.9).
+Templated from `shulcrum-startos` (StartOS 0.4.2 or newer, start-sdk 4.1.0).
