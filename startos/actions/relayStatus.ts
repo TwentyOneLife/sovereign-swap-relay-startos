@@ -13,6 +13,7 @@ type Member =
       copyable: boolean
       qr: boolean
       masked: boolean
+      launchable: boolean
     }
   | { name: string; description: string | null; type: 'group'; value: Member[] }
 
@@ -23,6 +24,7 @@ type ResultValue =
       copyable: boolean
       qr: boolean
       masked: boolean
+      launchable: boolean
     }
   | { type: 'group'; value: Member[] }
 
@@ -39,6 +41,7 @@ const field = (
   copyable: false,
   qr: false,
   masked: false,
+  launchable: false,
 })
 
 /** Humanize a seconds count into d/h/m/s, e.g. 1950 -> "32m 30s", 90061 -> "1d 1h 1m". */
@@ -85,6 +88,7 @@ function statusResult(info: RelayInfo): ResultValue {
     copyable: true,
     qr: false,
     masked: false,
+    launchable: false,
   }
 
   return {

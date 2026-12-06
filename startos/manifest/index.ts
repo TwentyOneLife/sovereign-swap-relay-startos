@@ -22,6 +22,4 @@ export const manifest = setupManifest({
       arch: ['x86_64', 'aarch64'],
     },
   },
-  // No chain dependency: the relay forwards opaque bytes and never reads a chain.
-  dependencies: {},
 })
